@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+'use strict';
+
+const poll = {
+  answers: [13, 2, 4, 1],
+
+  displayResults(type = 'array') {
+    if (type === 'array') {
+      console.log(this.answers);
+    }
+
+    if (type === 'string') {
+      console.log(`Poll results are ${this.answers.join(', ')}`);
+    }
+  },
+};
+
+poll.displayResults();
+poll.displayResults('string');
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Where Am I - Part 1</title>
+</head>
+<body>
+
+<script>
+  'use strict';
+
+ const whereAmI = function (lat, lng) {
+  fetch(`https://geocode.xyz/${lat},${lng}?geoit=json`)
+    .then(response => {
+      if (!response.ok)
+        throw new Error(`Geocoding error (${response.status})`);
+      return response.json();
+    })
+    .then(data => {
+      // 👇 BẮT LỖI THROTTLED
+      if (data.city.includes('Throttled'))
+        throw new Error('Too many requests! Please wait a moment.');
+
+      console.log(data);
+      console.log(`You are in ${data.city}, ${data.country}`);
+    })
+    .catch(err => {
+      console.error(err.message);
+    });
+};
+
+
+  // TEST PART 1
+  whereAmI(52.508, 13.381);
+</script>
+
+</body>
+</html>

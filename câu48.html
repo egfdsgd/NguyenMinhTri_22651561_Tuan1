@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Challenge 2 - Part 2</title>
+  <style>
+    .images img {
+      width: 300px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Challenge #2 - Part 2</h2>
+  <div class="images"></div>
+
+  <script>
+    'use strict';
+
+    const imgContainer = document.querySelector('.images');
+    let currentImg;
+
+    const wait = function (seconds) {
+      return new Promise(resolve => {
+        setTimeout(resolve, seconds * 1000);
+      });
+    };
+
+    // REUSE từ PART 1
+    const createImage = function (imgPath) {
+      return new Promise(function (resolve, reject) {
+        const img = document.createElement('img');
+        img.src = imgPath;
+
+        img.onload = function () {
+          imgContainer.append(img);
+          resolve(img);
+        };
+
+        img.onerror = function () {
+          reject('Error loading image: ' + imgPath);
+        };
+      });
+    };
+
+    // PART 2
+    createImage('img/img-1.jpg')
+      .then(img => {
+        currentImg = img;
+        return wait(2);
+      })
+      .then(() => {
+        currentImg.style.display = 'none';
+        return createImage('img/img-2.jpg');
+      })
+      .then(img => {
+        currentImg = img;
+        return wait(2);
+      })
+      .then(() => {
+        currentImg.style.display = 'none';
+      })
+      .catch(err => {
+        console.error(err);
+      });
+  </script>
+
+</body>
+</html>

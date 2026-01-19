@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+const dogs = [
+  { curFood: 250, recommendedFood: 284, owners: ['Alice', 'Bob'] },
+  { curFood: 200, recommendedFood: 133, owners: ['Matilda'] },
+  { curFood: 275, recommendedFood: 191, owners: ['Sarah', 'John'] },
+  { curFood: 340, recommendedFood: 376, owners: ['Michael'] },
+];
+
+const ownersEatTooMuch = dogs
+  .filter(dog => dog.curFood > dog.recommendedFood)
+  .flatMap(dog => dog.owners);
+
+const ownersEatTooLittle = dogs
+  .filter(dog => dog.curFood < dog.recommendedFood)
+  .flatMap(dog => dog.owners);
+
+console.log(ownersEatTooMuch);
+console.log(ownersEatTooLittle);
+</script>
+</body>
+</html>

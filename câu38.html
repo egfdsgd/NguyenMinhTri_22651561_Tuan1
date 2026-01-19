@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+const dogs = [
+  { curFood: 275, recommendedFood: 260 },
+  { curFood: 200, recommendedFood: 133 },
+];
+
+const okay = dogs.some(
+  dog =>
+    dog.curFood > dog.recommendedFood * 0.9 &&
+    dog.curFood < dog.recommendedFood * 1.1
+);
+
+console.log(okay);
+</script>
+</body>
+</html>

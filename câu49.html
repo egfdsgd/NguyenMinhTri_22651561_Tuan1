@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Part 1 - loadNPause</title>
+  <style>
+    .images img {
+      width: 300px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Part 1 - Async / Await</h2>
+  <div class="images"></div>
+
+  <script>
+    'use strict';
+
+    const imgContainer = document.querySelector('.images');
+    let currentImg;
+
+    const wait = seconds =>
+      new Promise(resolve => setTimeout(resolve, seconds * 1000));
+
+    const createImage = function (imgPath) {
+      return new Promise(function (resolve, reject) {
+        const img = document.createElement('img');
+        img.src = imgPath;
+
+        img.onload = function () {
+          imgContainer.append(img);
+          resolve(img);
+        };
+
+        img.onerror = function () {
+          reject('Error loading image: ' + imgPath);
+        };
+      });
+    };
+
+    // PART 1 FUNCTION
+    const loadNPause = async function () {
+      try {
+        currentImg = await createImage('img/img-1.jpg');
+        await wait(2);
+        currentImg.style.display = 'none';
+
+        currentImg = await createImage('img/img-2.jpg');
+        await wait(2);
+        currentImg.style.display = 'none';
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    // RUN PART 1
+    loadNPause();
+  </script>
+
+</body>
+</html>

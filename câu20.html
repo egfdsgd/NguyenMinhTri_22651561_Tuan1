@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Guess My Number</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #222;
+      color: #eee;
+      text-align: center;
+    }
+
+    .number {
+      width: 15rem;
+      height: 6rem;
+      font-size: 3rem;
+      background: #eee;
+      color: #333;
+      margin: 20px auto;
+      line-height: 6rem;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 1rem;
+      width: 100px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Guess My Number!</h1>
+  <p class="message">Start guessing...</p>
+
+  <div class="number">?</div>
+
+  <input type="number" class="guess" />
+  <br><br>
+
+  <button class="check">Check!</button>
+  <button class="again">Again!</button>
+
+  <p>💯 Score: <span class="score">20</span></p>
+
+  <script>
+    let secretNumber = Math.trunc(Math.random() * 20) + 1;
+    let score = 20;
+
+    // Check button (basic version)
+    document.querySelector('.check').addEventListener('click', function () {
+      const guess = Number(document.querySelector('.guess').value);
+
+      if (!guess) {
+        document.querySelector('.message').textContent = '⛔ No number!';
+      } else if (guess === secretNumber) {
+        document.querySelector('.message').textContent = '🎉 Correct Number!';
+        document.querySelector('.number').textContent = secretNumber;
+        document.querySelector('body').style.backgroundColor = '#60b347';
+        document.querySelector('.number').style.width = '30rem';
+      } else {
+        if (score > 1) {
+          document.querySelector('.message').textContent =
+            guess > secretNumber ? '📈 Too high!' : '📉 Too low!';
+          score--;
+          document.querySelector('.score').textContent = score;
+        } else {
+          document.querySelector('.message').textContent = '💥 You lost!';
+          document.querySelector('.score').textContent = 0;
+        }
+      }
+    });
+
+    // AGAIN button — RESET GAME
+    document.querySelector('.again').addEventListener('click', function () {
+      score = 20;
+      secretNumber = Math.trunc(Math.random() * 20) + 1;
+
+      document.querySelector('.message').textContent = 'Start guessing...';
+      document.querySelector('.score').textContent = score;
+      document.querySelector('.number').textContent = '?';
+      document.querySelector('.guess').value = '';
+
+      document.querySelector('body').style.backgroundColor = '#222';
+      document.querySelector('.number').style.width = '15rem';
+    });
+  </script>
+
+</body>
+</html>

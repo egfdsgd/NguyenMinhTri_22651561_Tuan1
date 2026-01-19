@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+const dogs = [
+  { recommendedFood: 284 },
+  { recommendedFood: 133 },
+  { recommendedFood: 191 },
+  { recommendedFood: 376 },
+];
+
+const dogsSorted = dogs
+  .slice()
+  .sort((a, b) => a.recommendedFood - b.recommendedFood);
+
+console.log(dogsSorted);
+</script>
+</body>
+</html>

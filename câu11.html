@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task 3 - Check Winner</title>
+</head>
+<body>
+
+  <h3>Task 3: Check Winner</h3>
+
+  <input id="avgD" type="number" placeholder="Avg Dolphins">
+  <input id="avgK" type="number" placeholder="Avg Koalas">
+
+  <button onclick="check()">Check Winner</button>
+
+  <script>
+    function checkWinner(avgDolphins, avgKoalas) {
+      if (avgDolphins >= 2 * avgKoalas) {
+        console.log(`Dolphins win (${avgDolphins} vs. ${avgKoalas})`);
+      } else if (avgKoalas >= 2 * avgDolphins) {
+        console.log(`Koalas win (${avgKoalas} vs. ${avgDolphins})`);
+      } else {
+        console.log("No team wins!");
+      }
+    }
+
+    function check() {
+      checkWinner(Number(avgD.value), Number(avgK.value));
+    }
+  </script>
+
+</body>
+</html>

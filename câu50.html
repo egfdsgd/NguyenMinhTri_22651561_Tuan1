@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Part 2 - loadAll</title>
+  <style>
+    .images img {
+      width: 300px;
+      margin: 10px;
+    }
+    .parallel {
+      border: 4px solid green;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Part 2 - Load Images in Parallel</h2>
+  <div class="images"></div>
+
+  <script>
+    'use strict';
+
+    const imgContainer = document.querySelector('.images');
+
+    const createImage = function (imgPath) {
+      return new Promise(function (resolve, reject) {
+        const img = document.createElement('img');
+        img.src = imgPath;
+
+        img.onload = function () {
+          imgContainer.append(img);
+          resolve(img);
+        };
+
+        img.onerror = function () {
+          reject('Error loading image: ' + imgPath);
+        };
+      });
+    };
+
+    // PART 2 FUNCTION
+    const loadAll = async function (imgArr) {
+      try {
+        const imgs = imgArr.map(img => createImage(img));
+        console.log(imgs); // mảng Promise
+
+        const imgsEl = await Promise.all(imgs);
+
+        imgsEl.forEach(img => img.classList.add('parallel'));
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    // RUN PART 2
+    loadAll(['img/img-1.jpg', 'img/img-2.jpg', 'img/img-3.jpg']);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Challenge 2 - Task 1</title>
+</head>
+<body>
+
+  <h2>Challenge #2 – Task 1</h2>
+
+  <h3>Mark</h3>
+  <input type="number" id="markMass" placeholder="Mass (kg)">
+  <input type="number" step="0.01" id="markHeight" placeholder="Height (m)">
+
+  <h3>John</h3>
+  <input type="number" id="johnMass" placeholder="Mass (kg)">
+  <input type="number" step="0.01" id="johnHeight" placeholder="Height (m)">
+
+  <br><br>
+  <button onclick="compareBMI()">Compare BMI</button>
+
+  <script>
+    function compareBMI() {
+      const markMass = Number(document.getElementById("markMass").value);
+      const markHeight = Number(document.getElementById("markHeight").value);
+      const johnMass = Number(document.getElementById("johnMass").value);
+      const johnHeight = Number(document.getElementById("johnHeight").value);
+
+      const markBMI = markMass / (markHeight ** 2);
+      const johnBMI = johnMass / (johnHeight ** 2);
+
+      if (markBMI > johnBMI) {
+        console.log("Mark's BMI is higher than John's!");
+      } else {
+        console.log("John's BMI is higher than Mark's!");
+      }
+    }
+  </script>
+
+</body>
+</html>

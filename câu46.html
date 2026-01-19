@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Where Am I - Part 2 (Fixed)</title>
+  <style>
+    .country {
+      border: 1px solid #ccc;
+      width: 300px;
+      padding: 10px;
+      margin-top: 20px;
+    }
+    img {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<div id="countries"></div>
+
+<script>
+  'use strict';
+
+  const countriesContainer = document.getElementById('countries');
+
+  const renderCountry = function (data) {
+    const html = `
+      <article class="country">
+        <img src="${data.flags.svg}" />
+        <h3>${data.name.common}</h3>
+        <p>Region: ${data.region}</p>
+        <p>Population: ${(data.population / 1_000_000).toFixed(1)}M</p>
+      </article>
+    `;
+    countriesContainer.insertAdjacentHTML('beforeend', html);
+  };
+
+  const whereAmI = function (lat, lng) {
+    fetch(`https://geocode.xyz/${lat},${lng}?geoit=json`)
+      .then(res => {
+        if (!res.ok)
+          throw new Error(`Geocoding error (${res.status})`);
+        return res.json();
+      })
+      .then(data => {
+        // ✅ BẮT LỖI THROTTLED
+        if (!data.country || data.city?.includes('Throttled'))
+          throw new Error('Too many requests to geocode API. Please wait.');
+
+        console.log(`You are in ${data.city}, ${data.country}`);
+
+        return fetch(`https://restcountries.com/v3.1/name/${data.country}`);
+      })
+      .then(res => {
+        if (!res.ok)
+          throw new Error('Country not found');
+        return res.json();
+      })
+      .then(data => {
+        renderCountry(data[0]);
+      })
+      .catch(err => {
+        console.error(err.message);
+      });
+  };
+
+  // TEST PART 2 (CHỈ GỌI 1 LẦN, ĐỢI 3–4 GIÂY)
+  whereAmI(52.508, 13.381);
+</script>
+
+</body>
+</html>

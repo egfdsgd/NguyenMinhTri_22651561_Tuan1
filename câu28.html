@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+'use strict';
+
+const displayResults = function (type = 'array') {
+  if (type === 'array') console.log(this);
+  if (type === 'string') console.log(`Poll results are ${this.join(', ')}`);
+};
+
+displayResults.call([5, 2, 3], 'array');
+displayResults.call([5, 2, 3], 'string');
+
+displayResults.call([1, 5, 3, 9, 6, 1], 'array');
+displayResults.call([1, 5, 3, 9, 6, 1], 'string');
+</script>
+</body>
+</html>

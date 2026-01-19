@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+'use strict';
+
+const poll = {
+  question: "What is your favourite programming language?",
+  options: ["0: JavaScript", "1: Python", "2: Rust", "3: C++"],
+  answers: new Array(4).fill(0),
+
+  registerNewAnswer() {
+    const input = Number(
+      prompt(
+        `${this.question}\n${this.options.join('\n')}\n(Write option number)`
+      )
+    );
+
+    if (typeof input === 'number' && input >= 0 && input < this.answers.length) {
+      this.answers[input]++;
+    }
+  },
+};
+
+poll.registerNewAnswer();
+console.log(poll.answers);
+</script>
+</body>
+</html>

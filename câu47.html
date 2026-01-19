@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Challenge 2 - Part 1</title>
+  <style>
+    .images img {
+      width: 300px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Challenge #2 - Part 1</h2>
+  <div class="images"></div>
+
+  <script>
+    'use strict';
+
+    const imgContainer = document.querySelector('.images');
+
+    // PART 1
+    const createImage = function (imgPath) {
+      return new Promise(function (resolve, reject) {
+        const img = document.createElement('img');
+        img.src = imgPath;
+
+        img.addEventListener('load', function () {
+          imgContainer.append(img);
+          resolve(img);
+        });
+
+        img.addEventListener('error', function () {
+          reject('Error loading image: ' + imgPath);
+        });
+      });
+    };
+
+   
+ createImage('img/img-1.jpg');
+  </script>
+
+</body>
+</html>

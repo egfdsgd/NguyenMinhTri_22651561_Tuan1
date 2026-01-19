@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Challenge 3 - Bonus 1</title>
+</head>
+<body>
+
+  <h2>Challenge #3 – Bonus 1</h2>
+
+  <h3>Dolphins</h3>
+  <input type="number" id="d1" placeholder="Score 1">
+  <input type="number" id="d2" placeholder="Score 2">
+  <input type="number" id="d3" placeholder="Score 3">
+
+  <h3>Koalas</h3>
+  <input type="number" id="k1" placeholder="Score 1">
+  <input type="number" id="k2" placeholder="Score 2">
+  <input type="number" id="k3" placeholder="Score 3">
+
+  <br><br>
+  <button onclick="checkWinner()">Check Winner</button>
+
+  <script>
+    function checkWinner() {
+      const dolphinsAvg =
+        (Number(d1.value) + Number(d2.value) + Number(d3.value)) / 3;
+
+      const koalasAvg =
+        (Number(k1.value) + Number(k2.value) + Number(k3.value)) / 3;
+
+      if (dolphinsAvg > koalasAvg && dolphinsAvg >= 100) {
+        console.log("Dolphins win the trophy!");
+      } else if (koalasAvg > dolphinsAvg && koalasAvg >= 100) {
+        console.log("Koalas win the trophy!");
+      } else {
+        console.log("No team wins the trophy!");
+      }
+    }
+  </script>
+
+</body>
+</html>
